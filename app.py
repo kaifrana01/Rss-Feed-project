@@ -1,3 +1,4 @@
+import os
 import threading
 import schedule
 import time
@@ -8,7 +9,7 @@ from analytics import get_all_analytics
 from data_fetcher import fetch_all, KEYWORDS, PLATFORMS
 
 app = Flask(__name__, template_folder="templates")
-app.secret_key = "polipost-secret-key-2025"
+app.secret_key = os.environ.get("SECRET_KEY", "polipost-secret-key-2025")
 
 
 @app.route("/")
